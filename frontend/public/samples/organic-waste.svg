@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa rác hữu cơ</title>
+  <desc id="desc">Vỏ chuối và lá cây trên nền xanh nhạt.</desc>
+  <rect width="640" height="420" rx="28" fill="#eaf4e5"/>
+  <circle cx="512" cy="94" r="52" fill="#d2e7cb"/>
+  <ellipse cx="320" cy="343" rx="218" ry="25" fill="#d3e2cf"/>
+  <path d="M183 260c8-69 45-126 108-158 15-8 32-13 48-15-13 32-16 60-7 84 16 42 57 65 96 81-43 50-100 79-165 78-49-1-83-24-80-70Z" fill="#668e4c"/>
+  <path d="M225 286c69-49 119-103 157-181" fill="none" stroke="#d7e8c5" stroke-linecap="round" stroke-width="8"/>
+  <path d="M375 103c18-4 34-13 45-26 10 19 9 39-2 57-12 18-31 28-53 28-9-21-5-42 10-59Z" fill="#87ae60"/>
+  <path d="M248 141c-9-16-5-31 10-42 7 17 20 24 39 22 17-2 31-13 42-31 8 21 5 41-9 58-19 22-48 30-82 24-2-11-2-21 0-31Z" fill="#f3cb58" stroke="#d6a93d" stroke-width="5"/>
+  <path d="M245 143c15 8 30 12 47 12 19 0 36-6 51-18" fill="none" stroke="#fff1ae" stroke-linecap="round" stroke-width="7"/>
+  <path d="M255 208c-18-15-40-18-65-9 12 23 30 34 54 34" fill="#91b96d"/>
+  <path d="M259 230c-20 1-37 12-51 33 23 10 43 7 61-8" fill="#a4c67f"/>
+</svg>

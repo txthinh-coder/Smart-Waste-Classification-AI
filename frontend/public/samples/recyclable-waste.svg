@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa rác tái chế</title>
+  <desc id="desc">Chai nhựa và lon kim loại trên nền xanh lam nhạt.</desc>
+  <rect width="640" height="420" rx="28" fill="#e8f2f4"/>
+  <circle cx="118" cy="96" r="48" fill="#d4e8e9"/>
+  <ellipse cx="322" cy="346" rx="190" ry="23" fill="#d2e2e3"/>
+  <g transform="translate(206 82)">
+    <path d="M69 30h62v41l27 34v137c0 17-12 29-29 29H71c-17 0-29-12-29-29V105l27-34V30Z" fill="#70bfc0" stroke="#338e92" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M78 14h44v26H78z" rx="6" fill="#338e92"/>
+    <path d="M51 130h111v77H51z" fill="#e1f4e8"/>
+    <path d="M83 171l16-25 16 25h-12l10 17-12 7-10-18-8 12-11-7 11-11h-10Z" fill="#388d62"/>
+    <path d="M64 108h76" stroke="#bce7e1" stroke-linecap="round" stroke-width="8"/>
+  </g>
+  <g transform="translate(390 154)">
+    <path d="M23 18h91l-8 174c-1 13-9 20-22 20H53c-13 0-21-7-22-20L23 18Z" fill="#d5dde0" stroke="#84969b" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M25 29h87M33 185h72" stroke="#f8fbfb" stroke-linecap="round" stroke-width="8"/>
+    <path d="M31 80h77v60H31z" fill="#7fae72"/>
+    <path d="M49 111c12-17 29-17 42 0-13 17-30 17-42 0Z" fill="#eaf5e2"/>
+    <path d="M70 101v20" stroke="#eaf5e2" stroke-width="4"/>
+  </g>
+</svg>
