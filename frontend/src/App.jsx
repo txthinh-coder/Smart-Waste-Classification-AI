@@ -15,8 +15,22 @@ const SAMPLE_IMAGES = [
     filename: "anh-mau-tai-che.png",
   },
 ];
+const WORKSPACE_TABS = [
+  { id: "website", label: "Website phân loại rác" },
+  {
+    id: "api-docs",
+    label: "FastAPI Docs",
+    url: "http://127.0.0.1:8000/docs",
+  },
+  {
+    id: "api-health",
+    label: "API Health",
+    url: "http://127.0.0.1:8000/api/health",
+  },
+];
 
 function App() {
+  const [activeTab, setActiveTab] = useState("website");
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [result, setResult] = useState(null);
@@ -106,100 +120,146 @@ function App() {
   }
 
   return (
-    <main className="page">
-      <header className="hero">
-        <p className="eyebrow">ĐỒ ÁN NGHIÊN CỨU · DEMO MỐC 1</p>
-        <h1>Phân loại rác thông minh</h1>
-        <p className="subtitle">
-          Tải ảnh để thử luồng giao diện và API. Kết quả hiện tại là dữ liệu mô
-          phỏng, chưa phải dự đoán từ mô hình.
-        </p>
-      </header>
-
-      <section className="card">
-        <form onSubmit={submit}>
-          <label className="dropzone" htmlFor="image-file">
-            <span className="upload-icon" aria-hidden="true">
-              ↑
-            </span>
-            <strong>Chọn ảnh rác để xem trước</strong>
-            <span>JPEG, PNG hoặc WEBP · tối đa 10 MB</span>
-            <input
-              id="image-file"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(event) => chooseFile(event.target.files?.[0])}
-            />
-          </label>
-
-          <div className="sample-section">
-            <p className="sample-heading">Hoặc thử ảnh minh họa</p>
-            <div className="sample-grid">
-              {SAMPLE_IMAGES.map((sample) => (
-                <button
-                  className="sample-card"
-                  key={sample.src}
-                  type="button"
-                  onClick={() => chooseSample(sample)}
-                >
-                  <img src={sample.src} alt="" />
-                  <span>Dùng ảnh {sample.name.toLowerCase()}</span>
-                </button>
-              ))}
-            </div>
-            <small className="sample-note">
-              Hình minh họa tự vẽ để thử giao diện, không phải ảnh dùng để đánh
-              giá mô hình.
-            </small>
-          </div>
-
-          {previewUrl && (
-            <div className="preview">
-              <img src={previewUrl} alt="Ảnh đã chọn để phân loại" />
-              <div className="file-details">
-                <strong>{file.name}</strong>
-                <span>{(file.size / 1024).toFixed(1)} KB</span>
-              </div>
-              <button className="text-button" type="button" onClick={reset}>
-                Bỏ ảnh
-              </button>
-            </div>
-          )}
-
+    <div className="workspace">
+      <nav className="workspace-tabs" role="tablist" aria-label="Các trang dự án">
+        {WORKSPACE_TABS.map((tab) => (
           <button
-            className="primary-button"
-            type="submit"
-            disabled={!file || loading}
+            aria-controls={`panel-${tab.id}`}
+            aria-selected={activeTab === tab.id}
+            className={`workspace-tab${activeTab === tab.id ? " active" : ""}`}
+            id={`tab-${tab.id}`}
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            role="tab"
+            type="button"
           >
-            {loading ? "Đang gửi ảnh..." : "Phân loại"}
+            {tab.label}
           </button>
-        </form>
+        ))}
+      </nav>
 
-        {error && (
-          <p className="message error" role="alert">
-            {error}
-          </p>
-        )}
+      <section
+        aria-labelledby="tab-website"
+        className="workspace-panel"
+        hidden={activeTab !== "website"}
+        id="panel-website"
+        role="tabpanel"
+      >
+        <main className="page">
+          <header className="hero">
+            <p className="eyebrow">ĐỒ ÁN NGHIÊN CỨU · DEMO MỐC 1</p>
+            <h1>Phân loại rác thông minh</h1>
+            <p className="subtitle">
+              Tải ảnh để thử luồng giao diện và API. Kết quả hiện tại là dữ liệu
+              mô phỏng, chưa phải dự đoán từ mô hình.
+            </p>
+          </header>
 
-        {result && (
-          <section className="result" aria-live="polite">
-            <span className="mock-tag">KẾT QUẢ MÔ PHỎNG</span>
-            <h2>{result.label}</h2>
-            <p>Độ tin cậy: {result.confidence}%</p>
-            <p>{result.suggestion}</p>
-            <small>
-              is_mock: {String(result.is_mock)} — không dùng kết quả này để
-              hướng dẫn xử lý rác thật.
-            </small>
+          <section className="card">
+            <form onSubmit={submit}>
+              <label className="dropzone" htmlFor="image-file">
+                <span className="upload-icon" aria-hidden="true">
+                  ↑
+                </span>
+                <strong>Chọn ảnh rác để xem trước</strong>
+                <span>JPEG, PNG hoặc WEBP · tối đa 10 MB</span>
+                <input
+                  id="image-file"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(event) => chooseFile(event.target.files?.[0])}
+                />
+              </label>
+
+              <div className="sample-section">
+                <p className="sample-heading">Hoặc thử ảnh minh họa</p>
+                <div className="sample-grid">
+                  {SAMPLE_IMAGES.map((sample) => (
+                    <button
+                      className="sample-card"
+                      key={sample.src}
+                      type="button"
+                      onClick={() => chooseSample(sample)}
+                    >
+                      <img src={sample.src} alt="" />
+                      <span>Dùng ảnh {sample.name.toLowerCase()}</span>
+                    </button>
+                  ))}
+                </div>
+                <small className="sample-note">
+                  Hình minh họa tự vẽ để thử giao diện, không phải ảnh dùng để
+                  đánh giá mô hình.
+                </small>
+              </div>
+
+              {previewUrl && (
+                <div className="preview">
+                  <img src={previewUrl} alt="Ảnh đã chọn để phân loại" />
+                  <div className="file-details">
+                    <strong>{file.name}</strong>
+                    <span>{(file.size / 1024).toFixed(1)} KB</span>
+                  </div>
+                  <button className="text-button" type="button" onClick={reset}>
+                    Bỏ ảnh
+                  </button>
+                </div>
+              )}
+
+              <button
+                className="primary-button"
+                type="submit"
+                disabled={!file || loading}
+              >
+                {loading ? "Đang gửi ảnh..." : "Phân loại"}
+              </button>
+            </form>
+
+            {error && (
+              <p className="message error" role="alert">
+                {error}
+              </p>
+            )}
+
+            {result && (
+              <section className="result" aria-live="polite">
+                <span className="mock-tag">KẾT QUẢ MÔ PHỎNG</span>
+                <h2>{result.label}</h2>
+                <p>Độ tin cậy: {result.confidence}%</p>
+                <p>{result.suggestion}</p>
+                <small>
+                  is_mock: {String(result.is_mock)} — không dùng kết quả này để
+                  hướng dẫn xử lý rác thật.
+                </small>
+              </section>
+            )}
           </section>
-        )}
+
+          <footer>
+            Ảnh chỉ được xử lý trong request demo và không được lưu vào thư mục
+            dữ liệu của ứng dụng.
+          </footer>
+        </main>
       </section>
 
-      <footer>
-        Ảnh chỉ được xử lý trong request demo và không được lưu vào thư mục dữ
-        liệu của ứng dụng.
-      </footer>
-    </main>
+      {WORKSPACE_TABS.filter((tab) => tab.url).map((tab) => (
+        <section
+          aria-labelledby={`tab-${tab.id}`}
+          className="embedded-panel"
+          hidden={activeTab !== tab.id}
+          id={`panel-${tab.id}`}
+          key={tab.id}
+          role="tabpanel"
+        >
+          <header className="embedded-header">
+            <h1>{tab.label}</h1>
+            <a href={tab.url} rel="noreferrer" target="_blank">
+              Mở riêng
+            </a>
+          </header>
+          <iframe loading="lazy" src={tab.url} title={tab.label} />
+        </section>
+      ))}
+    </div>
   );
 }
 

@@ -4,6 +4,7 @@
 
 ## Phạm vi hiện tại
 
+- Một giao diện tab chuyển giữa trang upload, FastAPI Docs và API Health (khi backend đang chạy).
 - Frontend React: chọn ảnh, xem trước, gọi API và hiển thị kết quả.
 - Có hai ảnh minh họa tự vẽ để thử luồng chọn ảnh mẫu ngay trên trang.
 - Backend FastAPI: `POST /api/predict` nhận ảnh qua multipart field `file`.
