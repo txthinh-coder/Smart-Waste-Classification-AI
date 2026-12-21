@@ -66,6 +66,34 @@ npm.cmd run dev
 
 Mở http://localhost:5173. API docs: http://127.0.0.1:8000/docs.
 
+## Ảnh minh họa demo
+
+Các ảnh dưới đây ghi lại cách khởi động ứng dụng, giao diện kiểm thử và API hiện có. Lưu ý: hai ảnh kết quả đều đang dùng dữ liệu mock; API chưa nhận diện nội dung ảnh thật.
+
+### 1. Khởi động frontend và backend
+
+Chạy `.\run.bat start`. Terminal hiển thị địa chỉ giao diện, FastAPI Docs và API Health; nếu cổng mặc định đang bận, frontend có thể dùng cổng khác như `5174`.
+
+![Terminal sau khi khởi động frontend và backend bằng run.bat](docs/screenshots/start-services.png)
+
+### 2. Kiểm thử website với ảnh minh họa
+
+Chọn ảnh mẫu trên website rồi bấm **Phân loại ảnh**. Kết quả hiện tại luôn là `Recyclable`, độ tin cậy `92.4%` — đây là phản hồi mock để kiểm tra luồng giao diện.
+
+![Website hiển thị kết quả mock khi thử ảnh minh họa](docs/screenshots/website-mock-sample.png)
+
+### 3. Kiểm thử với ảnh tải lên
+
+Ảnh do người dùng tải lên cũng nhận cùng kết quả mock. Điều này giúp phân biệt giao diện/API đã hoạt động với model phân loại thật, vốn chưa được tích hợp.
+
+![Website hiển thị kết quả mock sau khi tải ảnh lên](docs/screenshots/website-mock-upload.png)
+
+### 4. Xem và thử API trong FastAPI Docs
+
+FastAPI Docs liệt kê `GET /api/health` để kiểm tra trạng thái backend và `POST /api/predict` để gửi ảnh kiểm thử.
+
+![FastAPI Docs liệt kê các endpoint Health và Predict](docs/screenshots/fastapi-docs.png)
+
 ## Gọi thử API
 
 PowerShell dùng `curl.exe` để tránh alias `curl`:
