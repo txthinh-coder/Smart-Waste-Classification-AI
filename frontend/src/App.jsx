@@ -36,6 +36,7 @@ function App() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     if (!file) {
@@ -147,96 +148,228 @@ function App() {
       >
         <main className="page">
           <header className="hero">
-            <p className="eyebrow">ĐỒ ÁN NGHIÊN CỨU · DEMO MỐC 1</p>
-            <h1>Phân loại rác thông minh</h1>
-            <p className="subtitle">
-              Tải ảnh để thử luồng giao diện và API. Kết quả hiện tại là dữ liệu
-              mô phỏng, chưa phải dự đoán từ mô hình.
-            </p>
+            <div className="hero-copy">
+              <p className="eyebrow">
+                <span className="status-dot" aria-hidden="true" />
+                ĐỒ ÁN NGHIÊN CỨU · BẢN DEMO
+              </p>
+              <h1>
+                Phân loại rác
+                <span> bắt đầu từ một bức ảnh.</span>
+              </h1>
+              <p className="subtitle">
+                Tải ảnh lên để kiểm thử giao diện và luồng kết nối API của nhóm.
+                Kết quả hiện tại vẫn đang ở chế độ mô phỏng.
+              </p>
+            </div>
+            <div className="hero-note">
+              <span className="hero-note-icon" aria-hidden="true">
+                ✦
+              </span>
+              <div>
+                <strong>Thử nghiệm an toàn</strong>
+                <p>Ảnh chỉ được gửi để xử lý trong request demo.</p>
+              </div>
+            </div>
           </header>
 
-          <section className="card">
-            <form onSubmit={submit}>
-              <label className="dropzone" htmlFor="image-file">
-                <span className="upload-icon" aria-hidden="true">
-                  ↑
-                </span>
-                <strong>Chọn ảnh rác để xem trước</strong>
-                <span>JPEG, PNG hoặc WEBP · tối đa 10 MB</span>
-                <input
-                  id="image-file"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={(event) => chooseFile(event.target.files?.[0])}
-                />
-              </label>
-
-              <div className="sample-section">
-                <p className="sample-heading">Hoặc thử ảnh minh họa</p>
-                <div className="sample-grid">
-                  {SAMPLE_IMAGES.map((sample) => (
-                    <button
-                      className="sample-card"
-                      key={sample.src}
-                      type="button"
-                      onClick={() => chooseSample(sample)}
-                    >
-                      <img src={sample.src} alt="" />
-                      <span>Dùng ảnh {sample.name.toLowerCase()}</span>
-                    </button>
-                  ))}
+          <div className="content-grid">
+            <section className="card">
+              <div className="section-heading">
+                <div>
+                  <p className="section-kicker">BẮT ĐẦU TẠI ĐÂY</p>
+                  <h2>Thử phân loại một hình ảnh</h2>
                 </div>
-                <small className="sample-note">
-                  Hình minh họa tự vẽ để thử giao diện, không phải ảnh dùng để
-                  đánh giá mô hình.
-                </small>
+                <span className="format-pill">Tối đa 10 MB</span>
               </div>
 
-              {previewUrl && (
-                <div className="preview">
-                  <img src={previewUrl} alt="Ảnh đã chọn để phân loại" />
-                  <div className="file-details">
-                    <strong>{file.name}</strong>
-                    <span>{(file.size / 1024).toFixed(1)} KB</span>
+              <form onSubmit={submit}>
+                <label
+                  className={`dropzone${isDragging ? " dragging" : ""}`}
+                  htmlFor="image-file"
+                  onDragLeave={() => setIsDragging(false)}
+                  onDragOver={(event) => {
+                    event.preventDefault();
+                    setIsDragging(true);
+                  }}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    setIsDragging(false);
+                    chooseFile(event.dataTransfer.files?.[0]);
+                  }}
+                >
+                  <span className="upload-icon" aria-hidden="true">
+                    ↑
+                  </span>
+                  <strong>Kéo thả ảnh vào đây</strong>
+                  <span>
+                    hoặc <span className="browse-link">chọn ảnh từ thiết bị</span>
+                  </span>
+                  <small>JPG, PNG hoặc WEBP</small>
+                  <input
+                    id="image-file"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(event) => chooseFile(event.target.files?.[0])}
+                  />
+                </label>
+
+                <div className="sample-section">
+                  <div className="sample-heading-row">
+                    <p className="sample-heading">Chưa có ảnh? Thử ảnh minh họa</p>
+                    <span>2 ảnh mẫu</span>
                   </div>
-                  <button className="text-button" type="button" onClick={reset}>
-                    Bỏ ảnh
-                  </button>
+                  <div className="sample-grid">
+                    {SAMPLE_IMAGES.map((sample) => (
+                      <button
+                        className="sample-card"
+                        key={sample.src}
+                        type="button"
+                        onClick={() => chooseSample(sample)}
+                      >
+                        <img src={sample.src} alt="" />
+                        <span>{sample.name}</span>
+                        <span className="sample-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <small className="sample-note">
+                    Ảnh minh họa tự vẽ để thử giao diện, không dùng để đánh giá
+                    mô hình.
+                  </small>
                 </div>
+
+                {previewUrl && (
+                  <div className="preview">
+                    <img src={previewUrl} alt="Ảnh đã chọn để phân loại" />
+                    <div className="file-details">
+                      <strong>{file.name}</strong>
+                      <span>{(file.size / 1024).toFixed(1)} KB · Sẵn sàng gửi</span>
+                    </div>
+                    <button className="text-button" type="button" onClick={reset}>
+                      Bỏ ảnh
+                    </button>
+                  </div>
+                )}
+
+                <button
+                  className="primary-button"
+                  type="submit"
+                  disabled={!file || loading}
+                >
+                  <span>{loading ? "Đang phân tích ảnh..." : "Phân loại ảnh"}</span>
+                  <span aria-hidden="true">{loading ? "…" : "→"}</span>
+                </button>
+              </form>
+
+              {error && (
+                <p className="message error" role="alert">
+                  <span className="error-mark" aria-hidden="true">
+                    !
+                  </span>
+                  {error}
+                </p>
               )}
 
-              <button
-                className="primary-button"
-                type="submit"
-                disabled={!file || loading}
-              >
-                {loading ? "Đang gửi ảnh..." : "Phân loại"}
-              </button>
-            </form>
+              {result && (
+                <section
+                  className={`result${result.is_mock ? " result-mock" : " result-live"}`}
+                  aria-live="polite"
+                >
+                  <div className="result-heading">
+                    <span
+                      className={`result-badge${result.is_mock ? " mock" : " live"}`}
+                    >
+                      <span className="status-dot" aria-hidden="true" />
+                      {result.is_mock ? "KẾT QUẢ MÔ PHỎNG" : "KẾT QUẢ TỪ MÔ HÌNH"}
+                    </span>
+                    <span className="result-check" aria-hidden="true">
+                      ✓
+                    </span>
+                  </div>
+                  <h2>{result.label}</h2>
+                  <div className="confidence-row">
+                    <span>Độ tin cậy</span>
+                    <strong>{result.confidence}%</strong>
+                  </div>
+                  <div
+                    className="confidence-track"
+                    role="progressbar"
+                    aria-label="Độ tin cậy"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow={result.confidence}
+                  >
+                    <span style={{ width: `${result.confidence}%` }} />
+                  </div>
+                  <p>{result.suggestion}</p>
+                  {result.is_mock && (
+                    <small>
+                      Kết quả này chưa được suy luận từ model; không dùng để
+                      hướng dẫn xử lý rác thật.
+                    </small>
+                  )}
+                </section>
+              )}
+            </section>
 
-            {error && (
-              <p className="message error" role="alert">
-                {error}
-              </p>
-            )}
-
-            {result && (
-              <section className="result" aria-live="polite">
-                <span className="mock-tag">KẾT QUẢ MÔ PHỎNG</span>
-                <h2>{result.label}</h2>
-                <p>Độ tin cậy: {result.confidence}%</p>
-                <p>{result.suggestion}</p>
-                <small>
-                  is_mock: {String(result.is_mock)} — không dùng kết quả này để
-                  hướng dẫn xử lý rác thật.
-                </small>
+            <aside className="info-column">
+              <section className="info-card status-card">
+                <div className="info-card-top">
+                  <span className="info-icon" aria-hidden="true">
+                    ◈
+                  </span>
+                  <span className="status-label">
+                    <span className="status-dot" aria-hidden="true" />
+                    CHẾ ĐỘ MÔ PHỎNG
+                  </span>
+                </div>
+                <h2>Thử nghiệm trước, AI thật sau.</h2>
+                <p>
+                  API hiện trả kết quả mô phỏng để nhóm kiểm tra luồng giao diện.
+                  Model thật sẽ được tích hợp sau.
+                </p>
+                <div className="mock-disclaimer">
+                  <span aria-hidden="true">i</span>
+                  Kết quả hiện tại không nhận diện nội dung ảnh.
+                </div>
               </section>
-            )}
-          </section>
 
-          <footer>
-            Ảnh chỉ được xử lý trong request demo và không được lưu vào thư mục
-            dữ liệu của ứng dụng.
+              <section className="info-card steps-card">
+                <p className="section-kicker">CÁCH DÙNG</p>
+                <h2>Ba bước đơn giản</h2>
+                <ol className="steps-list">
+                  <li>
+                    <span>01</span>
+                    <div>
+                      <strong>Chọn ảnh</strong>
+                      <small>Tải ảnh rác từ thiết bị</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span>02</span>
+                    <div>
+                      <strong>Gửi lên API</strong>
+                      <small>Ảnh được kiểm tra định dạng</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span>03</span>
+                    <div>
+                      <strong>Xem kết quả</strong>
+                      <small>Nhãn và gợi ý xử lý</small>
+                    </div>
+                  </li>
+                </ol>
+              </section>
+            </aside>
+          </div>
+
+          <footer className="page-footer">
+            Ảnh được xử lý trong request demo và không lưu vào thư mục dữ liệu
+            của ứng dụng.
           </footer>
         </main>
       </section>
