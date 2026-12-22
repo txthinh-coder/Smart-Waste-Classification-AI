@@ -16,7 +16,7 @@ const SAMPLE_IMAGES = [
   },
 ];
 const WORKSPACE_TABS = [
-  { id: "website", label: "Website phân loại rác" },
+  { id: "website", label: "Smart-Waste-Classification-AI" },
   {
     id: "api-docs",
     label: "FastAPI Docs",
@@ -154,8 +154,8 @@ function App() {
                 ĐỒ ÁN NGHIÊN CỨU · BẢN DEMO
               </p>
               <h1>
-                Phân loại rác
-                <span> bắt đầu từ một bức ảnh.</span>
+                Smart-Waste-Classification-AI
+                <span>Phân loại rác bắt đầu từ một bức ảnh.</span>
               </h1>
               <p className="subtitle">
                 Tải ảnh lên để kiểm thử giao diện và luồng kết nối API của nhóm.

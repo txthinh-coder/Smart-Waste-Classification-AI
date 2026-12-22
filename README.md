@@ -1,4 +1,4 @@
-# Phân loại rác - đồ án nhóm
+# Smart-Waste-Classification-AI
 
 Ứng dụng web phân loại rác theo các mốc trong checklist đồ án. Dự án này được tạo mới, tham khảo luồng giao diện và API của EcoScan nhưng không sao chép source code.
 
