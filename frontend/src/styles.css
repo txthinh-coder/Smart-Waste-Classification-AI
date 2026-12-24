@@ -334,12 +334,57 @@ button {
   text-underline-offset: 3px;
 }
 
-.dropzone input {
+.dropzone input,
+.sr-only-input {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   opacity: 0;
+  pointer-events: none;
+}
+
+.camera-action-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.camera-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 18px;
+  border: 1.5px solid rgba(48, 142, 91, 0.3);
+  border-radius: 14px;
+  background: rgba(235, 248, 239, 0.85);
+  color: var(--green);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.camera-button:hover {
+  transform: translateY(-1px);
+  border-color: #3e9960;
+  background: rgba(220, 244, 228, 0.95);
+}
+
+.camera-button:focus-within {
+  outline: 3px solid rgba(48, 142, 91, 0.28);
+  outline-offset: 2px;
+}
+
+.camera-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .upload-icon {

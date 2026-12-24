@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("start", "stop", "status", "test")]
+    [ValidateSet("start", "lan", "stop", "status", "test")]
     [string]$Action = "start"
 )
 
@@ -179,16 +179,22 @@ New-Item -ItemType Directory -Path $Runtime -Force | Out-Null
 
 $backendProcess = Get-OwnedProcess -PidFile $BackendPidFile -Executable $Python -CommandMarker $BackendMarker
 if ($null -eq $backendProcess) {
-    Start-ManagedProcess `
-        -Name "backend" `
-        -Executable $Python `
-        -Arguments @("-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000") `
-        -WorkingDirectory $Root `
-        -PidFile $BackendPidFile
+    $port8000 = Get-NetTCPConnection -State Listen -LocalPort 8000 -ErrorAction SilentlyContinue
+    if ($null -ne $port8000) {
+        Write-Warning "Cong 8000 dang duoc su dung (co the backend cu van dang chay). Neu muon chay lai, hay tat tien trinh dang chiem cong 8000."
+    } else {
+        Start-ManagedProcess `
+            -Name "backend" `
+            -Executable $Python `
+            -Arguments @("-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000") `
+            -WorkingDirectory $Root `
+            -PidFile $BackendPidFile
+    }
 } else {
     Write-Host "Backend da chay (PID $($backendProcess.ProcessId))."
 }
 
+$frontendHost = if ($Action -eq "lan") { "0.0.0.0" } else { "127.0.0.1" }
 $frontendProcess = Get-OwnedProcess -PidFile $FrontendPidFile -Executable $node.Source -CommandMarker $FrontendMarker
 if ($null -eq $frontendProcess) {
     $frontendPort = 5173
@@ -203,7 +209,7 @@ if ($null -eq $frontendProcess) {
     Start-ManagedProcess `
         -Name "frontend" `
         -Executable $node.Source `
-        -Arguments @($Vite, "--host", "127.0.0.1", "--port", "$frontendPort", "--strictPort", "--bypass-lock") `
+        -Arguments @($Vite, "--host", $frontendHost, "--port", "$frontendPort", "--strictPort", "--bypass-lock") `
         -WorkingDirectory $Frontend `
         -PidFile $FrontendPidFile
     Set-Content -Path (Join-Path $Runtime "frontend.url") -Value "http://localhost:$frontendPort" -Encoding ASCII
@@ -214,8 +220,8 @@ if ($null -eq $frontendProcess) {
 Start-Sleep -Seconds 2
 $backendProcess = Get-OwnedProcess -PidFile $BackendPidFile -Executable $Python -CommandMarker $BackendMarker
 $frontendProcess = Get-OwnedProcess -PidFile $FrontendPidFile -Executable $node.Source -CommandMarker $FrontendMarker
-if ($null -eq $backendProcess -or $null -eq $frontendProcess) {
-    Write-Host "Mot dich vu khong khoi dong duoc. Kiem tra log trong thu muc .run."
+if ($null -eq $frontendProcess) {
+    Write-Host "Frontend khong khoi dong duoc. Kiem tra log trong thu muc .run."
     exit 1
 }
 
@@ -227,6 +233,17 @@ if (Test-Path $savedUrlFile) {
     $frontendUrl = (Get-Content -Path $savedUrlFile -Raw).Trim()
 }
 Write-Host "Giao dien: $frontendUrl"
+if ($Action -eq "lan") {
+    $frontendPort = ([Uri]$frontendUrl).Port
+    $lanIp = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+        Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" -and $_.PrefixOrigin -ne "WellKnown" } |
+        Select-Object -First 1 -ExpandProperty IPAddress
+    if ($lanIp) {
+        Write-Host "Mang LAN (dien thoai): http://${lanIp}:$frontendPort"
+    } else {
+        Write-Host "Mang LAN (dien thoai): mo http://<IP-may-tinh>:$frontendPort (kiem tra bang lenh ipconfig)"
+    }
+}
 Write-Host "API docs:  http://127.0.0.1:8000/docs"
 Write-Host "Health:    http://127.0.0.1:8000/api/health"
 Write-Host "Dung bang lenh: run.bat stop"
