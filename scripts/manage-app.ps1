@@ -66,6 +66,7 @@ function Start-ManagedProcess {
         -WorkingDirectory $WorkingDirectory `
         -RedirectStandardOutput $stdout `
         -RedirectStandardError $stderr `
+        -WindowStyle Hidden `
         -PassThru
     Set-Content -Path $PidFile -Value $process.Id -Encoding ASCII
     Write-Host "$Name da khoi dong (PID $($process.Id))."
